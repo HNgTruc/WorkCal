@@ -1,8 +1,9 @@
-# Môi trường dev của WorkCal: SQL Server, Redis, Seq.
+# Môi trường dev của WorkCal: SQL Server, Redis, Seq, SQL MCP Server.
 #   Copy-Item .env.example .env   # rồi đổi mật khẩu trong .env
 #   docker compose up -d
-#   docker compose ps             # đợi cả 3 service báo healthy
-# Mọi cổng chỉ mở cho 127.0.0.1. Service sql-mcp thêm ở task P0-07.
+#   docker compose ps             # đợi sqlserver, redis, seq báo healthy và sql-mcp báo Up;
+#                                 # sql-init chạy một lần rồi thoát (Exited (0))
+# Mọi cổng chỉ mở cho 127.0.0.1.
 name: workcal
 
 services:
@@ -63,6 +64,38 @@ services:
       timeout: 3s
       retries: 6
       start_period: 15s
+    restart: unless-stopped
+
+  # Chạy một lần mỗi lần `docker compose up`: tạo CSDL WorkCal, login workcal_readonly
+  # và view mcp.TableList cho sql-mcp. Script chạy lại nhiều lần không lỗi.
+  sql-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: workcal-sql-init
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      # sqlcmd đọc mật khẩu sa từ SQLCMDPASSWORD; READONLY_PASSWORD thành biến $(READONLY_PASSWORD) trong script
+      SQLCMDPASSWORD: "${MSSQL_SA_PASSWORD}"
+      READONLY_PASSWORD: "${MSSQL_READONLY_PASSWORD:?Thiếu MSSQL_READONLY_PASSWORD trong .env}"
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-S", "sqlserver", "-U", "sa", "-C", "-b", "-i", "/scripts/init-readonly.sql"]
+    volumes:
+      - ./tools/mcp/init-readonly.sql:/scripts/init-readonly.sql:ro
+    restart: "no"
+
+  # MCP server workcal-sql (Data API builder), chỉ đọc. Claude Code nối vào http://localhost:5100/mcp
+  sql-mcp:
+    image: mcr.microsoft.com/azure-databases/data-api-builder:2.1.7
+    container_name: workcal-sql-mcp
+    depends_on:
+      sql-init:
+        condition: service_completed_successfully
+    environment:
+      WORKCAL_SQL_READONLY_CONNSTRING: "Server=sqlserver,1433;Database=WorkCal;User Id=workcal_readonly;Password=${MSSQL_READONLY_PASSWORD};TrustServerCertificate=true"
+    ports:
+      - "127.0.0.1:5100:5000"
+    volumes:
+      - ./tools/mcp/dab-config.json:/App/dab-config.json:ro
     restart: unless-stopped
 
 volumes:

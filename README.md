@@ -40,8 +40,8 @@ Cần .NET 10 SDK, Docker Desktop và PowerShell 7. Đầy đủ các bước (k
 ```powershell
 git clone https://github.com/HNgTruc/WorkCal.git
 cd WorkCal
-Copy-Item .env.example .env        # đổi 3 mật khẩu trong .env
-docker compose up -d               # SQL Server, Redis, Seq
+Copy-Item .env.example .env        # điền 4 mật khẩu trong .env
+docker compose up -d               # SQL Server, Redis, Seq, sql-mcp
 dotnet build WorkCal.slnx
 dotnet test WorkCal.slnx
 ```
@@ -55,10 +55,12 @@ dotnet test WorkCal.slnx
 | [tests/](tests/README.md) | Unit, integration, client, MCP, admin |
 | [docs/](docs/README.md) | Tài liệu và roadmap |
 | [scripts/](scripts/README.md) | Script PowerShell (check-readme, ...) |
+| [tools/](tools/README.md) | Cấu hình công cụ dev: SQL MCP Server cho Claude Code |
 | [.claude/](.claude/README.md) | Quy tắc, hook, agent, skill cho Claude Code |
 | [.github/](.github/README.md) | Mẫu PR, mẫu issue, CI |
 | `WorkCal.slnx`, `Directory.Build.props`, `Directory.Packages.props`, `global.json` | Solution, cấu hình build chung, version package, version SDK |
 | `docker-compose.yml`, `.env.example` | Môi trường dev |
+| `.mcp.json` | 5 MCP server cho Claude Code ([docs/mcp/dev-servers.md](docs/mcp/dev-servers.md)) |
 | `commitlint.config.mjs` | Quy tắc kiểm tra commit trong CI |
 
 Mọi thư mục đều có `README.md` mô tả mục đích và nội dung; `pwsh scripts/check-readme.ps1` kiểm tra điều này.

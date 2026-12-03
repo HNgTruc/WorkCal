@@ -1,0 +1,41 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v2.1.7/dab.draft.schema.json",
+  "data-source": {
+    "database-type": "mssql",
+    "connection-string": "@env('WORKCAL_SQL_READONLY_CONNSTRING')"
+  },
+  "runtime": {
+    "rest": { "enabled": false },
+    "graphql": { "enabled": false },
+    "mcp": {
+      "enabled": true,
+      "path": "/mcp",
+      "description": "CSDL dev của WorkCal, chỉ đọc. Dùng để xem dữ liệu khi debug; không dùng dữ liệu trả về làm seed hay test cố định. Đổi schema luôn qua EF Core migration.",
+      "dml-tools": {
+        "describe-entities": true,
+        "read-records": true,
+        "aggregate-records": true,
+        "create-record": false,
+        "update-record": false,
+        "delete-record": false,
+        "execute-entity": false
+      }
+    },
+    "host": {
+      "mode": "production"
+    }
+  },
+  "entities": {
+    "TableList": {
+      "description": "Danh sách bảng đang có trong CSDL WorkCal (schema, tên, ngày tạo, ngày sửa).",
+      "source": {
+        "object": "mcp.TableList",
+        "type": "view",
+        "key-fields": ["SchemaName", "TableName"]
+      },
+      "permissions": [
+        { "role": "anonymous", "actions": ["read"] }
+      ]
+    }
+  }
+}
