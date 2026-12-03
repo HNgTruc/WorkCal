@@ -19,7 +19,7 @@
     "playwright": {
       "type": "stdio",
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "@playwright/mcp@0.0.86"]
+      "args": ["/c", "npx", "-y", "@playwright/mcp@0.0.86", "--output-dir", "%TEMP%\\workcal-playwright-mcp"]
     },
     "workcal-sql": {
       "type": "http",

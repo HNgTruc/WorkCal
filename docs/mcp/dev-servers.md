@@ -40,13 +40,18 @@ Phiên bản được ghim để mọi máy chạy giống nhau. Nâng phiên b�
       "url": "https://api.githubcopilot.com/mcp/readonly",
       "headers": { "Authorization": "Bearer ${GITHUB_PAT}" }
     },
-    "playwright": { "type": "stdio", "command": "cmd", "args": ["/c", "npx", "-y", "@playwright/mcp@0.0.86"] },
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@0.0.86", "--output-dir", "%TEMP%\\workcal-playwright-mcp"]
+    },
     "workcal-sql": { "type": "http", "url": "http://127.0.0.1:5100/mcp" }
   }
 }
 ```
 
 - `nuget` và `playwright` chạy qua `cmd /c` vì trên Windows `dnx` và `npx` là file `.cmd`, Claude Code không gọi thẳng được. Trên macOS/Linux bỏ `cmd /c` (đặt `command` là `dnx` hoặc `npx`) trong cấu hình cục bộ, không sửa file chung.
+- `playwright` ghi ảnh chụp, snapshot và log vào `%TEMP%\workcal-playwright-mcp` (`cmd` tự thay `%TEMP%`), không ghi vào repo. Nếu để mặc định, nó tạo `.playwright-mcp/` ở gốc repo và `check-readme` báo lỗi.
 - `github` dùng URL `/readonly` nên chỉ có tool đọc; Claude không tạo issue, PR hay comment được. Tạo PR vẫn do chủ dự án chạy `gh` ([quy tắc 4](../../.claude/rules/working-agreement.md)).
 - `workcal-sql` dùng `127.0.0.1` thay cho `localhost` vì cổng chỉ mở cho IPv4 (xem [getting-started.md](../guides/getting-started.md)).
 
