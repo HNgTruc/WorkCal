@@ -9,6 +9,7 @@ Unit test tầng Domain, không cần CSDL.
 | File / thư mục | Vai trò |
 | --- | --- |
 | [WorkCal.Domain.Tests.csproj](WorkCal.Domain.Tests.csproj) | File project |
+| [Common/](Common/README.md) | Test cho kiểu nền tảng trong `WorkCal.Domain/Common` |
 
 ## Phụ thuộc
 Được dùng bởi: không có  ·  Phụ thuộc vào: `WorkCal.Domain`
