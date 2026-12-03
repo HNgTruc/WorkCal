@@ -5,7 +5,7 @@
 
 .DESCRIPTION
     Quét đệ quy từ gốc repo. Bỏ qua thư mục sinh ra khi build hoặc của công cụ
-    (bin, obj, .git, .vs, node_modules, TestResults...) và thư mục tài nguyên thuần
+    (bin, obj, .git, .vs, node_modules, TestResults, graphify-out...) và thư mục tài nguyên thuần
     (*/Resources/Images). Báo từng thư mục vi phạm; trả mã thoát 1 nếu có vi phạm.
     Dùng ở hook .claude (P0-06) và job check-readme trong CI (P0-04).
 
@@ -23,7 +23,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 # Tên thư mục bỏ qua ở mọi cấp, cùng toàn bộ thư mục con
-$skipNames = @('.git', '.vs', '.vscode', '.idea', 'bin', 'obj', 'node_modules', 'TestResults')
+$skipNames = @('.git', '.vs', '.vscode', '.idea', 'bin', 'obj', 'node_modules', 'TestResults', 'graphify-out')
 # Thư mục tài nguyên thuần (đường dẫn tương đối kết thúc bằng chuỗi này) được miễn
 $skipSuffixes = @('Resources/Images')
 

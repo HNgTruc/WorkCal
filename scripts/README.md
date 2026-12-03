@@ -19,7 +19,8 @@ pwsh scripts/check-readme.ps1
 
 ## Quy ước và lưu ý
 - Script yêu cầu PowerShell 7 (`#Requires -Version 7.0`); Windows PowerShell 5.1 không chạy được.
-- `check-readme.ps1` bỏ qua `bin/`, `obj/`, `.git/`, `.vs/`, `.vscode/`, `.idea/`, `node_modules/`, `TestResults/` và thư mục `*/Resources/Images`. Thêm ngoại lệ thì sửa hai mảng `$skipNames`, `$skipSuffixes` ở đầu script và ghi lý do vào đây.
+- `check-readme.ps1` bỏ qua `bin/`, `obj/`, `.git/`, `.vs/`, `.vscode/`, `.idea/`, `node_modules/`, `TestResults/`, `graphify-out/` và thư mục `*/Resources/Images`. Thêm ngoại lệ thì sửa hai mảng `$skipNames`, `$skipSuffixes` ở đầu script và ghi lý do vào đây.
+- `graphify-out/` do công cụ graphify sinh ra (đồ thị tri thức, cache trích xuất theo thư mục băm) nên không viết README cho từng thư mục con.
 
 ## Cập nhật lần cuối
-2026-11-21 – tạo thư mục, thêm check-readme.ps1 (P0-05).
+2026-12-03 – check-readme.ps1 bỏ qua thư mục `graphify-out/`.
