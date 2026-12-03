@@ -19,7 +19,7 @@ Dựng khung repo, công cụ và phần lõi backend để mọi giai đoạn s
 
 **Tuần 2 · Domain, tenant, đăng nhập**
 
-- [ ] [P0-08 · Domain Common](#p0-08)
+- [x] [P0-08 · Domain Common](#p0-08) · 2026-12-03
 - [ ] [P0-09 · Entity tài khoản, tenant và migration đầu](#p0-09)
 - [ ] [P0-10 · TenantResolver và lọc tenant tự động](#p0-10)
 - [ ] [P0-11 · Đăng ký, đăng nhập, refresh token](#p0-11)

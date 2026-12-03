@@ -23,7 +23,7 @@ Mô tả 33 bảng chính của WorkCal. Cấu hình EF cho từng bảng nằm 
 | Khóa chính | `Id uniqueidentifier`, GUID v7 sinh ở client hoặc server (`Guid.CreateVersion7()`) |
 | Thời điểm tạo | Mọi bảng có `CreatedAt datetime2` (lớp `BaseEntity`: `Id`, `CreatedAt`) |
 | Tenant | Cột `TenantId` (FK → Tenants) trên mọi bảng nghiệp vụ, kể cả bảng con (CalendarShares, EventExceptions, EventAttendees, Reminders) để RLS lọc trực tiếp, không cần JOIN bảng cha; TenantId bảng con luôn bằng TenantId bảng cha, kiểm tra ở tầng Application. Ghi chú "(nền tảng)" là bảng không có TenantId |
-| Đồng bộ | `Version rowversion`, `UpdatedAt datetime2`, `IsDeleted bit`, `DeletedAt datetime2 null` trên bảng client đồng bộ (đánh dấu **S**; lớp `SyncEntity` kế thừa `BaseEntity`) |
+| Đồng bộ | `Version rowversion`, `UpdatedAt datetime2`, `IsDeleted bit`, `DeletedAt datetime2 null` trên bảng client đồng bộ (đánh dấu **S**; lớp [`SyncEntity`](../../src/Server/WorkCal.Domain/Common/SyncEntity.cs) kế thừa [`BaseEntity`](../../src/Server/WorkCal.Domain/Common/BaseEntity.cs)). Trong Domain `Version` là `ulong`, thời gian là `DateTime` UTC |
 | Thời gian | Lưu UTC, hậu tố `Utc`; ngày thuần dùng kiểu `date`. Sự kiện cả ngày xem [recurrence-timezone.md](../architecture/recurrence-timezone.md#ca-ngay) |
 | Enum | Lưu dạng chuỗi (`nvarchar(32)`) để dễ đọc và thêm giá trị |
 | JSON | Cột hậu tố `Json`, kiểu `nvarchar(max)` |
