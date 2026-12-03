@@ -5,7 +5,7 @@ description: Viết hoặc cập nhật README.md cho một thư mục trong rep
 
 # Viết README cho thư mục
 
-Mọi thư mục trong repo phải có `README.md` có mục `## Mục đích`. [`scripts/check-readme.ps1`](../../../scripts/check-readme.ps1) kiểm tra ở hook Stop và ở CI. Thư mục được miễn: `bin`, `obj`, `.git`, `.vs`, `.vscode`, `.idea`, `node_modules`, `TestResults`, `*/Resources/Images`.
+Mọi thư mục trong repo phải có `README.md` có mục `## Mục đích`. [`scripts/check-readme.ps1`](../../../scripts/check-readme.ps1) kiểm tra ở hook Stop và ở CI. Thư mục được miễn: `bin`, `obj`, `.git`, `.vs`, `.vscode`, `.idea`, `node_modules`, `TestResults`, `graphify-out`, `*/Resources/Images`.
 
 ## Mẫu
 
