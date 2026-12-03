@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "nuget": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "dnx", "NuGet.Mcp.Server@1.4.23", "--yes"]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/readonly",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}"
+      }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@0.0.86", "--output-dir", "%TEMP%\\workcal-playwright-mcp"]
+    },
+    "workcal-sql": {
+      "type": "http",
+      "url": "http://127.0.0.1:5100/mcp"
+    }
+  }
+}

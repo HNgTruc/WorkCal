@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `microsoft-learn` | Hỏi API .NET, ASP.NET Core, EF Core, Blazor, MAUI, WPF | Tra trước khi đoán tên method, tham số, hành vi |
 | `nuget` | Định thêm hoặc nâng package | Kiểm tra phiên bản và lỗ hổng; **vẫn phải hỏi chủ dự án** trước khi thêm (quy tắc 3) |
-| `github` | Đọc issue, xem kết quả CI, xem PR | Không merge, không push, không tạo release (quy tắc 4) |
+| `github` | Đọc issue, xem kết quả CI, xem PR | **Chỉ đọc** (URL `/readonly`); tạo PR, issue, release do chủ dự án làm (quy tắc 4) |
 | `playwright` | Mở web quản trị để kiểm tra giao diện | Chỉ môi trường dev |
 | `workcal-sql` | Xem dữ liệu CSDL dev khi debug | **Chỉ đọc**, chỉ CSDL dev; đổi schema luôn qua migration |
 

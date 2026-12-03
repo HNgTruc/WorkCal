@@ -55,6 +55,9 @@ Ghi thêm mỗi khi gặp lỗi mất hơn 15 phút để sửa.
 | Mỗi lần sửa `.cs` báo `format-on-edit: dotnet format quá 60 giây` | Project chưa restore hoặc máy đang bận | Chạy `dotnet restore WorkCal.slnx` một lần rồi thử lại |
 | Claude báo `guard-migrations: ... đã có trên main` | Định sửa migration đã merge | Đúng thiết kế; tạo migration mới (skill `add-ef-migration`) |
 | Claude báo `guard-secrets: chặn ...` | Câu lệnh hoặc file chạm tới `.env`, `*.pfx`, `secrets.json`, `appsettings.Production.json` | Đúng thiết kế; tự sửa file bí mật bằng tay |
-| `workcal-sql` báo lỗi | Container `sql-mcp` chưa chạy | `docker compose up -d sql-mcp`, xem log container |
+| `workcal-sql` báo lỗi | Container `sql-mcp` chưa chạy | `docker compose up -d`, xem `docker compose logs sql-init sql-mcp` |
+| `docker compose up` báo `Thiếu MSSQL_READONLY_PASSWORD` | `.env` tạo trước P0-07, chưa có biến mới | Thêm `MSSQL_READONLY_PASSWORD` theo [`.env.example`](../../.env.example) |
+| `sql-init` thoát với mã khác 0 | Mật khẩu `MSSQL_READONLY_PASSWORD` không đủ mạnh hoặc có dấu `'` | Đổi mật khẩu trong `.env`, chạy lại `docker compose up -d` |
+| `nuget` hoặc `playwright` không khởi động trên macOS/Linux | `.mcp.json` gọi qua `cmd /c` (chỉ có trên Windows) | Ghi đè server đó trong cấu hình cục bộ, bỏ `cmd /c` ([dev-servers.md](../mcp/dev-servers.md#file)) |
 
 [↑ Về đầu trang](#top)
