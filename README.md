@@ -58,6 +58,7 @@ dotnet test WorkCal.slnx
 | [tools/](tools/README.md) | Cấu hình công cụ dev: SQL MCP Server cho Claude Code |
 | [.claude/](.claude/README.md) | Quy tắc, hook, agent, skill cho Claude Code |
 | [.github/](.github/README.md) | Mẫu PR, mẫu issue, CI |
+| `.vscode/settings.json` | Gộp các file cấu hình ở gốc vào dưới `README.md` trong Explorer của VS Code |
 | `WorkCal.slnx`, `Directory.Build.props`, `Directory.Packages.props`, `global.json` | Solution, cấu hình build chung, version package, version SDK |
 | `docker-compose.yml`, `.env.example` | Môi trường dev |
 | `.mcp.json` | 5 MCP server cho Claude Code ([docs/mcp/dev-servers.md](docs/mcp/dev-servers.md)) |
